@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo do Vôlei | Interativo</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Ícones modernos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-volleyball fa-spin" style="--fa-animation-duration: 10s;"></i> SpikeZone
+        </div>
+        <nav>
+            <a href="#historia">História</a>
+            <a href="#regras">Regras</a>
+            <a href="#quiz">Quiz</a>
+            <a href="#jogo">Mini-Jogo</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>A Paixão pelo Vôlei em Cada Manchete</h1>
+            <p>Explore as regras, teste seus conhecimentos e divirta-se no nosso mini-game exclusivo.</p>
+            <a href="#jogo" class="btn-primary">Jogar Agora</a>
+        </div>
+    </section>
+
+    <!-- Seção História & Posições -->
+    <section id="historia" class="container section">
+        <h2>O Tabuleiro do Vôlei</h2>
+        <p class="subtitle">Conheça as posições fundamentais em quadra</p>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <i class="fa-solid fa-hands-holding-child icon-card"></i>
+                <h3>Levantador</h3>
+                <p>O cérebro do time. Responsável por armar as jogadas e distribuir a bola para os atacantes.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-bolt icon-card"></i>
+                <h3>Ponteiro / Oposto</h3>
+                <p>A força de ataque. Jogadores velozes e potentes que buscam quebrar a defesa adversária.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-shield-halved icon-card"></i>
+                <h3>Líbero</h3>
+                <p>O especialista em defesa. Usa uniforme de cor diferente e não pode atacar ou sacar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Regras Interativas -->
+    <section id="regras" class="bg-alt section">
+        <div class="container">
+            <h2>Regras Básicas Rapidinhas</h2>
+            <div class="tabs-container">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="openTab(event, 'toques')">Toques</button>
+                    <button class="tab-btn" onclick="openTab(event, 'pontos')">Pontuação</button>
+                    <button class="tab-btn" onclick="openTab(event, 'Faltas')">Faltas</button>
+                </div>
+                <div id="toques" class="tab-content active">
+                    <h3>Máximo de 3 toques</h3>
+                    <p>Cada equipe pode tocar na bola no máximo 3 vezes antes de mandá-la para a quadra adversária (o toque no bloqueio não conta).</p>
+                </div>
+                <div id="pontos" class="tab-content">
+                    <h3>Sistema de Rally</h3>
+                    <p>As partidas são jogadas em melhor de 5 sets. Os 4 primeiros sets vão até 25 pontos. Se houver empate em 2x2, o 5º set (Tie-Break) vai até 15 pontos.</p>
+                </div>
+                <div id="Faltas" class="tab-content">
+                    <h3>Principais Infrações</h3>
+                    <p>Dois toques seguidos do mesmo jogador (consecutivos), condução da bola, ou tocar na rede com qualquer parte do corpo durante a jogada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Quiz -->
+    <section id="quiz" class="container section">
+        <h2>Desafio Spike: O Quiz</h2>
+        <div class="quiz-container">
+            <div id="question-container">
+                <p id="question">Carregando pergunta...</p>
+                <div id="answer-buttons" class="btn-grid"></div>
+            </div>
+            <div id="quiz-controls">
+                <button id="next-btn" class="btn-primary hide">Próxima Pergunta</button>
+            </div>
+            <div id="score-container" class="hide">
+                <p>Você terminou! Seu resultado:</p>
+                <h3 id="final-score">0/0</h3>
+                <button onclick="startQuiz()" class="btn-primary">Refazer Quiz</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Mini-Jogo -->
+    <section id="jogo" class="bg-alt section">
+        <div class="container">
+            <h2>Mini-Game: Defesa Ativa!</h2>
+            <p class="subtitle">Não deixe a bola de vôlei cair! Clique nela antes que o tempo do round acabe.</p>
+            
+            <div class="game-wrapper">
+                <div class="game-info">
+                    <div>Pontos: <span id="game-score">0</span></div>
+                    <div>Tempo: <span id="game-time">15</span>s</div>
+                </div>
+                <div class="game-area" id="game-area">
+                    <button id="start-game-btn" class="btn-primary" onclick="startGame()">Começar Jogo</button>
+                    <div id="ball" class="ball hide">
+                        <i class="fa-solid fa-volleyball"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 SpikeZone. Feito para os amantes do Vôlei.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
